@@ -4179,7 +4179,59 @@ class SoundEngine {
       pop.stop(now + 0.07);
     }
 
-    if (this.currentScene === 'dungeon') return;
+    if (this.currentScene === 'dungeon') {
+      // Subterranean spatial soundscape accents
+      const theme = this.currentDungeonTheme;
+      // Cavern water droplet echo
+      if ((theme === 'sunken_abbey' ? Math.random() < 0.65 : Math.random() < 0.32) && this.reverbSend) {
+        const drip = ctx.createOscillator();
+        const dripGain = ctx.createGain();
+        drip.type = 'sine';
+        const f = 1450 + Math.random() * 1100;
+        drip.frequency.setValueAtTime(f, now);
+        drip.frequency.exponentialRampToValueAtTime(f * 0.72, now + 0.05);
+        dripGain.gain.setValueAtTime(0.0001, now);
+        dripGain.gain.linearRampToValueAtTime(0.012, now + 0.004);
+        dripGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+        drip.connect(dripGain);
+        dripGain.connect(this.masterGain);
+        dripGain.connect(this.reverbSend);
+        drip.start(now);
+        drip.stop(now + 0.08);
+      }
+      // Obsidian Keep: low magma bubble pop
+      if (theme === 'obsidian_keep' && Math.random() < 0.42) {
+        const bubble = ctx.createOscillator();
+        const bGain = ctx.createGain();
+        bubble.type = 'sine';
+        bubble.frequency.setValueAtTime(110 + Math.random() * 50, now);
+        bubble.frequency.exponentialRampToValueAtTime(45, now + 0.12);
+        bGain.gain.setValueAtTime(0.0001, now);
+        bGain.gain.linearRampToValueAtTime(0.016, now + 0.01);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        bubble.connect(bGain);
+        bGain.connect(this.masterGain);
+        bubble.start(now);
+        bubble.stop(now + 0.15);
+      }
+      // Catacombs: hollow cavern draft whisper
+      if (theme === 'catacombs' && Math.random() < 0.28 && this.reverbSend) {
+        const draft = ctx.createOscillator();
+        const dGain = ctx.createGain();
+        draft.type = 'triangle';
+        draft.frequency.setValueAtTime(95, now);
+        draft.frequency.linearRampToValueAtTime(130, now + 0.4);
+        draft.frequency.linearRampToValueAtTime(70, now + 0.9);
+        dGain.gain.setValueAtTime(0.0001, now);
+        dGain.gain.linearRampToValueAtTime(0.009, now + 0.25);
+        dGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+        draft.connect(dGain);
+        dGain.connect(this.reverbSend);
+        draft.start(now);
+        draft.stop(now + 1.0);
+      }
+      return;
+    }
 
     if (this.currentWeather === 'Misty Rain') {
       // Raindrop patter
@@ -4734,50 +4786,53 @@ class SoundEngine {
     });
   }
 
-  /** Visceral combat hit: steel slash sweep + armor impact thud + faint blade ring */
+  /** Visceral combat hit: razor blade clang + directional steel sweep + armor impact thud + resonant ring */
   playHit() {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain || !this.reverbSend) return;
     const now = ctx.currentTime;
 
+    // Razor steel slash sweep
     const slash = ctx.createBufferSource();
     slash.buffer = this.getNoiseBuffer(ctx);
     const slashFilter = ctx.createBiquadFilter();
     slashFilter.type = 'bandpass';
-    slashFilter.Q.value = 1.6;
-    slashFilter.frequency.setValueAtTime(3200, now);
-    slashFilter.frequency.exponentialRampToValueAtTime(680, now + 0.11);
+    slashFilter.Q.value = 2.2;
+    slashFilter.frequency.setValueAtTime(4200, now);
+    slashFilter.frequency.exponentialRampToValueAtTime(780, now + 0.12);
 
     const slashGain = ctx.createGain();
-    slashGain.gain.setValueAtTime(0.16, now);
-    slashGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+    slashGain.gain.setValueAtTime(0.22, now);
+    slashGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
 
+    // Deep physical armor punch
     const body = ctx.createOscillator();
     body.type = 'sine';
-    body.frequency.setValueAtTime(165, now);
-    body.frequency.exponentialRampToValueAtTime(44, now + 0.15);
+    body.frequency.setValueAtTime(195, now);
+    body.frequency.exponentialRampToValueAtTime(38, now + 0.16);
 
     const bodyGain = ctx.createGain();
-    bodyGain.gain.setValueAtTime(0.18, now);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+    bodyGain.gain.setValueAtTime(0.24, now);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
 
-    [1140, 1730].forEach((hz, i) => {
+    // Metallic blade clang transient & high harmonic chime
+    [980, 1640, 2460].forEach((hz, i) => {
       const ring = ctx.createOscillator();
       ring.type = 'sine';
-      ring.frequency.setValueAtTime(hz, now + 0.01);
+      ring.frequency.setValueAtTime(hz, now + 0.005);
       const rGain = ctx.createGain();
-      rGain.gain.setValueAtTime(i === 0 ? 0.032 : 0.018, now + 0.01);
-      rGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      rGain.gain.setValueAtTime(i === 0 ? 0.045 : 0.024 / (i + 1), now + 0.005);
+      rGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
       ring.connect(rGain);
       rGain.connect(this.masterGain!);
       rGain.connect(this.reverbSend!);
-      ring.start(now + 0.01);
-      ring.stop(now + 0.24);
+      ring.start(now + 0.005);
+      ring.stop(now + 0.3);
     });
 
     const revSend = ctx.createGain();
-    revSend.gain.value = 0.45;
+    revSend.gain.value = 0.55;
 
     slash.connect(slashFilter);
     slashFilter.connect(slashGain);
@@ -4791,52 +4846,57 @@ class SoundEngine {
 
     slash.start(now);
     body.start(now);
-    slash.stop(now + 0.14);
-    body.stop(now + 0.19);
+    slash.stop(now + 0.15);
+    body.stop(now + 0.2);
   }
 
-  /** Cinema-grade Critical Strike: heavy steel cleave + sub-boom + resonant ring + heroic fifth */
+  /** Cinema-grade Critical Strike: heavy steel cleave + sub-bass shockwave + 4-tone resonant chime + heroic brass */
   playCrit() {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx || !this.masterGain || !this.reverbSend) return;
     const now = ctx.currentTime;
 
+    // Devastating double-bladed cleave transient
     const cleave = ctx.createBufferSource();
     cleave.buffer = this.getNoiseBuffer(ctx);
     const cleaveBp = ctx.createBiquadFilter();
     cleaveBp.type = 'bandpass';
-    cleaveBp.Q.value = 1.2;
-    cleaveBp.frequency.setValueAtTime(4200, now);
-    cleaveBp.frequency.exponentialRampToValueAtTime(480, now + 0.16);
+    cleaveBp.Q.value = 1.6;
+    cleaveBp.frequency.setValueAtTime(5400, now);
+    cleaveBp.frequency.exponentialRampToValueAtTime(420, now + 0.18);
     const cGain = ctx.createGain();
-    cGain.gain.setValueAtTime(0.22, now);
-    cGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+    cGain.gain.setValueAtTime(0.28, now);
+    cGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
 
+    // Cinematic sub-bass impact boom
     const sub = ctx.createOscillator();
     sub.type = 'sine';
-    sub.frequency.setValueAtTime(140, now);
-    sub.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+    sub.frequency.setValueAtTime(175, now);
+    sub.frequency.exponentialRampToValueAtTime(26, now + 0.34);
     const sGain = ctx.createGain();
-    sGain.gain.setValueAtTime(0.24, now);
-    sGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+    sGain.gain.setValueAtTime(0.32, now);
+    sGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
 
-    [1420, 2130, 2860].forEach((hz, idx) => {
+    // 4-Tone ringing steel harmonics
+    [1280, 1920, 2560, 3840].forEach((hz, idx) => {
       const steel = ctx.createOscillator();
       steel.type = 'sine';
       steel.frequency.setValueAtTime(hz, now);
       const stGain = ctx.createGain();
-      stGain.gain.setValueAtTime(0.042 / (idx + 1), now);
-      stGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      stGain.gain.setValueAtTime(0.055 / (idx + 1), now);
+      stGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
       steel.connect(stGain);
       stGain.connect(this.masterGain!);
       stGain.connect(this.reverbSend!);
       steel.start(now);
-      steel.stop(now + 0.5);
+      steel.stop(now + 0.68);
     });
 
-    this.playHornNote(69, 0.52, 0.055, 0.04);
-    this.playHornNote(76, 0.65, 0.05, 0.09);
+    // Heroic brass triad fanfare
+    this.playHornNote(69, 0.58, 0.065, 0.03);
+    this.playHornNote(76, 0.72, 0.058, 0.08);
+    this.playHornNote(81, 0.85, 0.052, 0.14);
 
     cleave.connect(cleaveBp);
     cleaveBp.connect(cGain);
@@ -4849,8 +4909,8 @@ class SoundEngine {
 
     cleave.start(now);
     sub.start(now);
-    cleave.stop(now + 0.2);
-    sub.stop(now + 0.35);
+    cleave.stop(now + 0.22);
+    sub.stop(now + 0.4);
   }
 
   /** Airy steel/arrow whoosh for missed attacks */

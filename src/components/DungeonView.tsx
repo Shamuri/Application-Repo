@@ -61,6 +61,7 @@ import { DungeonChestSvg, DungeonTileArt } from './DungeonTileArt';
 import { LiveRadioBanner } from './LiveRadioBanner';
 import { PartyAvatarRing } from './PartyAvatarRing';
 import { PolyhedralDieSvg } from './SvgArt';
+import { WeatherOverlay } from './WeatherOverlay';
 
 interface DungeonViewProps {
   phase: GamePhase;
@@ -330,6 +331,17 @@ export const DungeonView: React.FC<DungeonViewProps> = ({
   }, [tapPathQueue]);
 
   const floorTheme = floor.theme ?? 'catacombs';
+  const visibleBraziers = useMemo(() => {
+    const list: Array<{ x: number; y: number }> = [];
+    floor.tiles.forEach((row, y) => {
+      row.forEach((t, x) => {
+        if (t === 'BRAZIER' && floor.visible[y]?.[x]) {
+          list.push({ x, y });
+        }
+      });
+    });
+    return list;
+  }, [floor.tiles, floor.visible]);
   const latestLog = combatLogs[combatLogs.length - 1];
   const unlockedSkills = player.skills.filter(
     (s) => player.level >= s.unlockLevel && isSkillAllowedForClass(s, player.classId)
@@ -748,15 +760,13 @@ export const DungeonView: React.FC<DungeonViewProps> = ({
               )}
             </div>
 
-            {env.weather === 'Misty Rain' && (
-              <div className="pointer-events-none absolute inset-0 bg-[#3B82F6]/5 z-10" />
-            )}
-            {env.weather === 'Ash Storm' && (
-              <div className="pointer-events-none absolute inset-0 bg-[#EA580C]/6 z-10" />
-            )}
-            {env.weather === 'Starfall' && (
-              <div className="pointer-events-none absolute inset-0 bg-[#8B5CF6]/5 z-10" />
-            )}
+            {/* Dynamic Multi-Layer Weather & Subterranean Atmospheric Particles */}
+            <WeatherOverlay
+              weather={env.weather}
+              timeOfDay={env.timeOfDay}
+              isDungeon={true}
+              dungeonTheme={floorTheme}
+            />
 
             {/* Top-Left Party Member Circular Icons with Wrapping Health Rings */}
             <div className="absolute top-2.5 left-2.5 z-30 flex flex-col gap-1.5 pointer-events-auto">
@@ -1034,6 +1044,44 @@ export const DungeonView: React.FC<DungeonViewProps> = ({
                     );
                   });
                 })}
+
+                {/* Volumetric Radial Torchlight & Hero Lantern Lighting Overlay */}
+                <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden">
+                  {/* Visible Braziers Volumetric Warm Glow */}
+                  {visibleBraziers.map(({ x, y }) => (
+                    <div
+                      key={`brazier-volumetric-${x}-${y}`}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full animate-volumetric-torch pointer-events-none"
+                      style={{
+                        left: x * TILE_PX + TILE_PX / 2,
+                        top: y * TILE_PX + TILE_PX / 2,
+                        width: TILE_PX * 5.2,
+                        height: TILE_PX * 5.2,
+                        background:
+                          floorTheme === 'sunken_abbey'
+                            ? 'radial-gradient(circle, rgba(56,189,248,0.26) 0%, rgba(14,165,233,0.12) 38%, transparent 72%)'
+                            : floorTheme === 'obsidian_keep'
+                              ? 'radial-gradient(circle, rgba(234,88,12,0.34) 0%, rgba(245,158,11,0.16) 40%, transparent 74%)'
+                              : 'radial-gradient(circle, rgba(245,158,11,0.32) 0%, rgba(217,119,6,0.14) 38%, transparent 72%)',
+                        mixBlendMode: 'screen',
+                      }}
+                    />
+                  ))}
+
+                  {/* Hero Lantern / Torchlight Halo with subtle flicker */}
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full animate-volumetric-torch pointer-events-none"
+                    style={{
+                      left: player.x * TILE_PX + TILE_PX / 2,
+                      top: player.y * TILE_PX + TILE_PX / 2,
+                      width: TILE_PX * 4.6,
+                      height: TILE_PX * 4.6,
+                      background:
+                        'radial-gradient(circle, rgba(253,224,71,0.22) 0%, rgba(245,158,11,0.09) 44%, transparent 72%)',
+                      mixBlendMode: 'screen',
+                    }}
+                  />
+                </div>
 
                 {/* Chests */}
                 {floor.chests.map((chest) => {

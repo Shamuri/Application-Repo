@@ -81,6 +81,7 @@ import { ItemIconSvg, NpcPortraitSvg, PolyhedralDieSvg, ProtagonistAvatarSvg } f
 import { StashModal } from './StashModal';
 import { TownMiniMap } from './TownMiniMap';
 import { BuildingWallCrestSvg, TownTileArt } from './TownTileArt';
+import { WeatherOverlay } from './WeatherOverlay';
 
 interface GuildHallProps {
   player: PlayerCharacter;
@@ -1566,6 +1567,13 @@ export const GuildHall: React.FC<GuildHallProps> = ({
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#090C12]/60 via-[#080B10]/45 to-[#06080C]/80" />
           </div>
+
+          {/* Dynamic Layered Weather Particle & Atmospheric System */}
+          <WeatherOverlay
+            weather={env.weather}
+            timeOfDay={env.timeOfDay}
+            isIndoors={Boolean(interiorMap)}
+          />
 
           {/* Interactive Town & Wilds Mini-Map or Restore Toggle */}
           <div className="absolute top-2.5 right-2.5 z-30">

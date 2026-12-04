@@ -251,51 +251,88 @@
   animation: healLotusPulse 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes actorBreathe {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-1px) scaleY(1.025); }
+@keyframes naturalActorBreathe {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  50% {
+    transform: scale(1.018, 1.014) translateY(-0.6px);
+  }
 }
 
-@keyframes actorWalkBob {
-  0%, 100% { transform: translateY(0px); }
-  25% { transform: translateY(-2.4px); }
-  50% { transform: translateY(0px); }
-  75% { transform: translateY(-2.4px); }
+@keyframes fluidWalkCycle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-1.1px) rotate(0.4deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-1.1px) rotate(-0.4deg);
+  }
 }
 
-@keyframes actorStrideLeft {
-  0%, 100% { transform: rotate(-22deg); }
-  50% { transform: rotate(22deg); }
+@keyframes fluidLegStrideLeft {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
 }
 
-@keyframes actorStrideRight {
-  0%, 100% { transform: rotate(22deg); }
-  50% { transform: rotate(-22deg); }
+@keyframes fluidLegStrideRight {
+  0%, 100% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-15deg);
+  }
 }
 
-@keyframes actorArmSwingA {
-  0%, 100% { transform: rotate(18deg); }
-  50% { transform: rotate(-18deg); }
+@keyframes fluidArmSwingLeft {
+  0%, 100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
 }
 
-@keyframes actorArmSwingB {
-  0%, 100% { transform: rotate(-16deg); }
-  50% { transform: rotate(20deg); }
+@keyframes fluidArmSwingRight {
+  0%, 100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes fluidCloakFlutter {
+  0%, 100% {
+    transform: rotate(-1.5deg) skewX(-1deg);
+  }
+  50% {
+    transform: rotate(2.5deg) skewX(1.5deg);
+  }
 }
 
 @keyframes actorCrouchHold {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(1px) scaleY(0.97); }
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(0.8px) scale(1.01, 0.98); }
 }
 
 @keyframes actorSleepBreathe {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(1.04) translateY(-0.5px); }
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, 1.02) translateY(-0.4px); }
 }
 
 @keyframes traySway {
-  0%, 100% { transform: rotate(-3deg) translateY(0px); }
-  50% { transform: rotate(3.5deg) translateY(-1px); }
+  0%, 100% { transform: rotate(-2deg) translateY(0px); }
+  50% { transform: rotate(2.5deg) translateY(-0.5px); }
 }
 
 @keyframes sleepZFloat {
@@ -305,48 +342,53 @@
 }
 
 .animate-actor-breathe {
-  transform-origin: center bottom;
-  animation: actorBreathe 2.3s ease-in-out infinite;
+  transform-origin: 22px 32px;
+  animation: naturalActorBreathe 3.2s ease-in-out infinite;
 }
 
 .animate-actor-walk-bob {
-  transform-origin: center bottom;
-  animation: actorWalkBob 340ms ease-in-out infinite;
+  transform-origin: 22px 56px;
+  animation: fluidWalkCycle 560ms ease-in-out infinite;
 }
 
 .animate-stride-left {
-  transform-origin: 18px 28px;
-  animation: actorStrideLeft 340ms ease-in-out infinite;
+  transform-origin: 19px 34px;
+  animation: fluidLegStrideLeft 560ms ease-in-out infinite;
 }
 
 .animate-stride-right {
-  transform-origin: 25px 28px;
-  animation: actorStrideRight 340ms ease-in-out infinite;
+  transform-origin: 25px 34px;
+  animation: fluidLegStrideRight 560ms ease-in-out infinite;
 }
 
 .animate-arm-swing-a {
-  transform-origin: 15px 19px;
-  animation: actorArmSwingA 340ms ease-in-out infinite;
+  transform-origin: 15px 22px;
+  animation: fluidArmSwingLeft 560ms ease-in-out infinite;
 }
 
 .animate-arm-swing-b {
-  transform-origin: 28px 19px;
-  animation: actorArmSwingB 340ms ease-in-out infinite;
+  transform-origin: 29px 22px;
+  animation: fluidArmSwingRight 560ms ease-in-out infinite;
+}
+
+.animate-cloak-flutter {
+  transform-origin: 22px 20px;
+  animation: fluidCloakFlutter 1.8s ease-in-out infinite;
 }
 
 .animate-crouch-breathe {
-  transform-origin: center bottom;
-  animation: actorCrouchHold 2.1s ease-in-out infinite;
+  transform-origin: 22px 50px;
+  animation: actorCrouchHold 2.6s ease-in-out infinite;
 }
 
 .animate-sleep-breathe {
   transform-origin: center center;
-  animation: actorSleepBreathe 2.8s ease-in-out infinite;
+  animation: actorSleepBreathe 3.4s ease-in-out infinite;
 }
 
 .animate-tray-sway {
-  transform-origin: 28px 20px;
-  animation: traySway 1.5s ease-in-out infinite;
+  transform-origin: 30px 24px;
+  animation: traySway 1.8s ease-in-out infinite;
 }
 
 .animate-sleep-z {
@@ -482,6 +524,145 @@
 
 .tactile-press:active {
   transform: scale(0.96);
+}
+
+@keyframes rainStreak {
+  0% {
+    transform: translateY(-40px) translateX(12px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-90px);
+    opacity: 0;
+  }
+}
+
+.animate-rain-streak {
+  animation: rainStreak 0.75s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes rainRipple {
+  0% {
+    transform: scale(0.15);
+    opacity: 0.95;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-rain-ripple {
+  animation: rainRipple 1.6s cubic-bezier(0.1, 0.45, 0.35, 1) infinite;
+}
+
+@keyframes ashDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(80px, -24px) scale(1.15);
+    opacity: 0.85;
+  }
+  80% {
+    transform: translate(160px, -12px) scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(220px, 10px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.animate-ash-drift {
+  animation: ashDrift 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@keyframes fogDrift {
+  0%, 100% {
+    transform: translateX(-3%) scaleY(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(3%) scaleY(1.05);
+    opacity: 1;
+  }
+}
+
+.animate-fog-drift {
+  animation: fogDrift 14s ease-in-out infinite;
+}
+
+@keyframes starfallShoot {
+  0% {
+    transform: translate(-30px, -20px) scaleX(0.2);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(20px, 15px) scaleX(1);
+  }
+  100% {
+    transform: translate(240px, 180px) scaleX(1.4);
+    opacity: 0;
+  }
+}
+
+.animate-starfall-shoot {
+  animation: starfallShoot 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes weatherMote {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-16px) translateX(8px);
+    opacity: 0.85;
+  }
+}
+
+.animate-weather-mote {
+  animation: weatherMote 4s ease-in-out infinite;
+}
+
+@keyframes volumetricTorchPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  25% {
+    transform: scale(1.04, 0.98);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(0.97, 1.03);
+    opacity: 0.82;
+  }
+  75% {
+    transform: scale(1.03, 1.02);
+    opacity: 0.92;
+  }
+}
+
+.animate-volumetric-torch {
+  animation: volumetricTorchPulse 2.8s ease-in-out infinite;
+  transform-origin: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

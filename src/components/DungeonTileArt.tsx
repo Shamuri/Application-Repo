@@ -253,25 +253,41 @@ export const DungeonTileArt: React.FC<DungeonTileArtProps> = React.memo(({
       <div className="relative w-full h-full overflow-hidden" style={{ backgroundColor: pal.wallCap }}>
         <svg viewBox="0 0 44 44" className="w-full h-full block">
           <rect width="44" height="44" fill={pal.wallCap} />
-          {/* Weathered crumbling ashlar stonework */}
+          {/* Weathered crumbling ashlar stonework with beveled block edges */}
           <path
             d="M0 14 H44 M0 28 H44 M15 0 V14 M31 14 V28 M11 28 V44"
             stroke={pal.wallMortar}
-            strokeWidth="1.3"
-            strokeOpacity="0.82"
+            strokeWidth="1.4"
+            strokeOpacity="0.88"
           />
-          {/* Deep stone fractures & missing chipped mortar */}
-          {h > 0.56 && (
+          {/* Ashlar block top highlight rims */}
+          <path
+            d="M0 1.2 H14.5 M16.5 1.2 H44 M0 15.2 H30.5 M32.5 15.2 H44 M0 29.2 H10.5 M12.5 29.2 H44"
+            stroke={pal.wallRim}
+            strokeWidth="0.8"
+            strokeOpacity="0.45"
+          />
+          {/* Fine masonry fissure cracks & chipped stone fractures */}
+          {h > 0.48 && (
             <path
               d="M5 7 L12 11 L9 17 L14 21 M33 4 L29 10 L35 14"
               stroke={pal.wallMortar}
-              strokeWidth="1.15"
+              strokeWidth="1.2"
               fill="none"
-              strokeOpacity="0.85"
+              strokeOpacity="0.88"
             />
           )}
+          {/* Chiseled stone pits and hammer marks */}
+          {h2 > 0.55 && (
+            <g opacity="0.65">
+              <circle cx="6" cy="10" r="0.8" fill={pal.wallMortar} />
+              <circle cx="24" cy="7" r="0.7" fill={pal.wallMortar} />
+              <circle cx="39" cy="22" r="0.8" fill={pal.wallMortar} />
+              <circle cx="18" cy="38" r="0.75" fill={pal.wallMortar} />
+            </g>
+          )}
           {h2 > 0.68 && (
-            <polygon points="15,12 20,14 17,17" fill={pal.wallMortar} fillOpacity="0.75" />
+            <polygon points="15,12 20,14 17,17" fill={pal.wallMortar} fillOpacity="0.8" />
           )}
           {/* Creeping moss & decay on upper masonry */}
           {h < 0.24 && (
@@ -415,22 +431,38 @@ export const DungeonTileArt: React.FC<DungeonTileArtProps> = React.memo(({
   return (
     <div className="relative w-full h-full overflow-hidden" style={{ backgroundColor: baseFloor }}>
       <svg viewBox="0 0 44 44" className="w-full h-full block">
-        <rect width="44" height="44" fill={baseFloor} />
-        {/* Flagstone joints */}
+        {/* Flagstone joints and beveled stone edges */}
         {isCorridor ? (
-          <path
-            d="M0 22 H44 M22 0 V22 M11 22 V44 M33 22 V44"
-            stroke={pal.grout}
-            strokeWidth="1.2"
-            strokeOpacity="0.85"
-          />
+          <>
+            <path
+              d="M0 22 H44 M22 0 V22 M11 22 V44 M33 22 V44"
+              stroke={pal.grout}
+              strokeWidth="1.3"
+              strokeOpacity="0.88"
+            />
+            {/* Subtle stone paver bevel highlights */}
+            <path
+              d="M1 1 H21 M23 1 H43 M1 23 H10 M12 23 H32 M34 23 H43"
+              stroke={pal.wallRim}
+              strokeWidth="0.6"
+              strokeOpacity="0.25"
+            />
+          </>
         ) : (
-          <path
-            d="M0 22 H44 M22 0 V44"
-            stroke={pal.grout}
-            strokeWidth="1.15"
-            strokeOpacity="0.78"
-          />
+          <>
+            <path
+              d="M0 22 H44 M22 0 V44"
+              stroke={pal.grout}
+              strokeWidth="1.25"
+              strokeOpacity="0.82"
+            />
+            <path
+              d="M1 1 H21 M23 1 H43 M1 23 H21 M23 23 H43"
+              stroke={pal.wallRim}
+              strokeWidth="0.6"
+              strokeOpacity="0.28"
+            />
+          </>
         )}
 
         {/* Decaying Ancient Ruins: cracked tiles, sunken sunken rubble & eroded corners */}
@@ -891,7 +923,15 @@ export const DungeonTileArt: React.FC<DungeonTileArtProps> = React.memo(({
 
         {/* Warm torchlight tint near active braziers */}
         {brazierGlow && isVisible && (
-          <rect x="0" y="0" width="44" height="44" fill="#F59E0B" fillOpacity="0.085" />
+          <rect
+            x="0"
+            y="0"
+            width="44"
+            height="44"
+            fill={theme === 'sunken_abbey' ? '#38BDF8' : theme === 'obsidian_keep' ? '#EA580C' : '#F59E0B'}
+            fillOpacity="0.14"
+            className="animate-volumetric-torch"
+          />
         )}
       </svg>
     </div>
