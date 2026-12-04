@@ -1,0 +1,6 @@
+{
+  "name": "Ashenveil: Chronicles of the Astral Guild",
+  "description": "2D D&D roguelike dungeon crawler with procedural floors, d20 dice combat, loot rarity, guild quests, merchant store, and AI companions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
